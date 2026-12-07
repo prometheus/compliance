@@ -212,4 +212,3 @@ func TestRunTestsStopsReceiverBeforeReturning(t *testing.T) {
 	RunTests(t, rec2, tcs)
 	require.True(t, rec2.stopped.Load(), "rec2 must be stopped before RunTests returns")
 }
-

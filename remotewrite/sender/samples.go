@@ -22,12 +22,13 @@ import (
 	"time"
 
 	"github.com/prometheus/client_golang/exp/api/remote"
-	"github.com/prometheus/compliance"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/model/timestamp"
 	"github.com/prometheus/prometheus/model/value"
 	writev2 "github.com/prometheus/prometheus/prompb/io/prometheus/write/v2"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 func ToOpenMetricsTimestampFloat64(t time.Time) float64 {

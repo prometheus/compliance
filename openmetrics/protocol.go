@@ -21,8 +21,9 @@ import (
 	"testing"
 
 	"github.com/prometheus/common/expfmt"
-	"github.com/prometheus/compliance"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 // gzipMagicHeader is the 2-byte magic number at the start of a gzip stream (RFC 1952).

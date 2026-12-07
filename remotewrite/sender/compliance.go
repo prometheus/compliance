@@ -29,8 +29,9 @@ import (
 	"github.com/golang/snappy"
 	"github.com/oklog/run"
 	"github.com/prometheus/client_golang/exp/api/remote"
-	"github.com/prometheus/compliance"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 
 	writev1 "github.com/prometheus/prometheus/prompb"
 	writev2 "github.com/prometheus/prometheus/prompb/io/prometheus/write/v2"

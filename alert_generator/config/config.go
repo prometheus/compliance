@@ -34,9 +34,9 @@ type Settings struct {
 
 	AlertMessageParser string `yaml:"alert_message_parser"`
 
-	//APIHeaders         map[string]string `yaml:"api_headers"`
-	//QueryHeaders       map[string]string `yaml:"query_headers"`
-	//RemoteWriteHeaders map[string]string `yaml:"remote_write_headers"`
+	// APIHeaders         map[string]string `yaml:"api_headers"`
+	// QueryHeaders       map[string]string `yaml:"query_headers"`
+	// RemoteWriteHeaders map[string]string `yaml:"remote_write_headers"`
 }
 
 type Auth struct {

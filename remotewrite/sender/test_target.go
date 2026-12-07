@@ -17,6 +17,7 @@ import (
 	"context"
 
 	"github.com/prometheus/client_golang/exp/api/remote"
+
 	"github.com/prometheus/compliance"
 )
 

@@ -12,15 +12,15 @@ import (
 
 	"github.com/pkg/errors"
 	"github.com/prometheus/common/sigv4"
-	"github.com/prometheus/compliance/alert_generator/config"
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/promql"
+
+	"github.com/prometheus/compliance/alert_generator/config"
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 // TODO: add retries and set some timeouts.
 func DoGetRequest(u string, auth config.AuthConfig) ([]byte, error) {
-
 	// Give the GET request empty body instead of nil to avoid segmentation fault
 	// when doing sigv4 signing.
 	req, err := http.NewRequest("GET", u, strings.NewReader(""))

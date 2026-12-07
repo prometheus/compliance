@@ -18,10 +18,11 @@ import (
 	"time"
 
 	"github.com/prometheus/client_golang/exp/api/remote"
-	"github.com/prometheus/compliance"
 	dto "github.com/prometheus/prometheus/prompb/io/prometheus/client"
 	writev2 "github.com/prometheus/prometheus/prompb/io/prometheus/write/v2"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 func histogramsTests(mode remote.WriteMode) []Test {

@@ -6,22 +6,23 @@ import (
 
 	"github.com/pkg/errors"
 	"github.com/prometheus/common/model"
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	"github.com/prometheus/prometheus/model/timestamp"
 	"github.com/prometheus/prometheus/notifier"
 	"github.com/prometheus/prometheus/prompb"
 	"github.com/prometheus/prometheus/promql"
+
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 // ZeroFor_SmallFor tests the following cases:
-// * Alert that goes directly to firing state (skipping the pending state) because of zero for duration.
-// * When the for duration is non-zero and less than the evaluation interval, firing alert must be sent
-//   after the second evaluation of the rule and not before.
-// * Alert that becomes active after having fired already and gone into inactive state where for duration
-//   is zero and the inactive alert was not being sent anymore.
-// * Alert goes into inactive when there is no more data when in firing.
+//   - Alert that goes directly to firing state (skipping the pending state) because of zero for duration.
+//   - When the for duration is non-zero and less than the evaluation interval, firing alert must be sent
+//     after the second evaluation of the rule and not before.
+//   - Alert that becomes active after having fired already and gone into inactive state where for duration
+//     is zero and the inactive alert was not being sent anymore.
+//   - Alert goes into inactive when there is no more data when in firing.
 func ZeroFor_SmallFor() TestCase {
 	groupName := "ZeroFor_SmallFor"
 	zfAlertName := groupName + "_ZeroFor"
@@ -55,7 +56,7 @@ type zeroAndSmallFor struct {
 	zeroTime int64
 }
 
-func (tc *zeroAndSmallFor) Describe() (title string, description string) {
+func (tc *zeroAndSmallFor) Describe() (title, description string) {
 	return tc.groupName,
 		"(1) Alert that goes directly to firing state (skipping the pending state) because of zero for duration. " +
 			"(2) When the for duration is non-zero and less than the evaluation interval, firing alert must be sent after the second evaluation of the rule and not before. " +
@@ -437,7 +438,7 @@ func (tc *zeroAndSmallFor) allPossibleStates(ts int64) (canBeInactive, zfFiring,
 	sfPending = between(_8th-1, _8th+(2*grpItvlSecFloat))
 	sfFiring = between(_8th+grpItvlSecFloat, _21st+grpItvlSecFloat)
 
-	return
+	return canBeInactive, zfFiring, zfFiringAgain, sfPending, sfFiring
 }
 
 func (tc *zeroAndSmallFor) ExpectedAlerts() []ExpectedAlert {

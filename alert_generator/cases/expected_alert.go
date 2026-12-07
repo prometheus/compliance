@@ -11,9 +11,9 @@ import (
 
 // ExpectedAlert describes the characteristics of a receiving alert.
 // The alert is considered as "may or may not come" (hence no error if not received) in these scenarios:
-//   1. (Ts + TimeTolerance) crosses the ResolvedTime time when Resolved is false.
-//      Because it can get resolved during the tolerance period.
-//   2. (Ts + TimeTolerance) crosses ResolvedTime+15m when Resolved is true.
+//  1. (Ts + TimeTolerance) crosses the ResolvedTime time when Resolved is false.
+//     Because it can get resolved during the tolerance period.
+//  2. (Ts + TimeTolerance) crosses ResolvedTime+15m when Resolved is true.
 type ExpectedAlert struct {
 	// OrderingID is the number used to sort the slice of expected alerts for a given label set of an alert.
 	OrderingID int

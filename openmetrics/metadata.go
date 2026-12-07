@@ -18,8 +18,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/prometheus/compliance"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 func metadataTests(v Version) []Test {

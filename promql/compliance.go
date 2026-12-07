@@ -28,11 +28,12 @@ import (
 	dto "github.com/prometheus/client_model/go"
 	"github.com/prometheus/common/expfmt"
 	"github.com/prometheus/common/model"
+	"google.golang.org/protobuf/proto"
+
 	"github.com/prometheus/compliance"
 	"github.com/prometheus/compliance/promql/comparer"
 	"github.com/prometheus/compliance/promql/config"
 	"github.com/prometheus/compliance/promql/testcases"
-	"google.golang.org/protobuf/proto"
 )
 
 //go:embed promql-test-queries.yml
