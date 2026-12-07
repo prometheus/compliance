@@ -175,7 +175,6 @@ func (rw *RemoteWriter) Start() time.Time {
 				cancel()
 			}
 		}
-
 	}(rw.allSamples)
 
 	for timesWritten.Load() == 0 {

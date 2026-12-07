@@ -95,7 +95,7 @@ func (opts PrometheusBackend) StartAndWaitReady(t testing.TB, env e2e.Environmen
 	return NewRunningScrapeReplayBasedBackend(replayer, collectionLabels, v1.NewAPI(cl))
 }
 
-func newPrometheus(env e2e.Environment, name string, image string, scrapeTargetAddress string, flagOverride map[string]string) *e2emon.Prometheus {
+func newPrometheus(env e2e.Environment, name, image, scrapeTargetAddress string, flagOverride map[string]string) *e2emon.Prometheus {
 	ports := map[string]int{"http": 9090}
 
 	f := env.Runnable(name).WithPorts(ports).Future()
@@ -113,7 +113,7 @@ scrape_configs:
   - regex: instance
     action: labeldrop
 `, name, scrapeTargetAddress)
-	if err := os.WriteFile(filepath.Join(f.Dir(), "prometheus.yml"), []byte(config), 0600); err != nil {
+	if err := os.WriteFile(filepath.Join(f.Dir(), "prometheus.yml"), []byte(config), 0o600); err != nil {
 		return &e2emon.Prometheus{Runnable: e2e.NewFailedRunnable(name, fmt.Errorf("create prometheus config failed: %w", err))}
 	}
 

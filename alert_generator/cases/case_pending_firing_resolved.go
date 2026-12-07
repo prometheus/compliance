@@ -6,13 +6,14 @@ import (
 
 	"github.com/pkg/errors"
 	"github.com/prometheus/common/model"
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	"github.com/prometheus/prometheus/model/timestamp"
 	"github.com/prometheus/prometheus/notifier"
 	"github.com/prometheus/prometheus/prompb"
 	"github.com/prometheus/prometheus/promql"
+
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 // PendingAndFiringAndResolved tests the following cases:
@@ -51,7 +52,7 @@ type pendingAndFiringAndResolved struct {
 	zeroTime int64
 }
 
-func (tc *pendingAndFiringAndResolved) Describe() (title string, description string) {
+func (tc *pendingAndFiringAndResolved) Describe() (title, description string) {
 	return tc.groupName,
 		"(1) Alert that goes from pending->firing->inactive. " +
 			"(2) pending alerts having changing annotation values (checked via API). " +
@@ -353,7 +354,7 @@ func (tc *pendingAndFiringAndResolved) allPossibleStates(ts int64) (
 
 	pendingAgain = between(_89th-1, _113th+grpItvlSecFloat)
 	firingAgain = between(_113th-1, _134th+grpItvlSecFloat)
-	return
+	return canBeInactive, canBePending1, canBePending2, canBeFiring1, canBeFiring2, pendingAgain, firingAgain
 }
 
 func (tc *pendingAndFiringAndResolved) ExpectedAlerts() []ExpectedAlert {

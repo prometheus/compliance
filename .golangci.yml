@@ -16,5 +16,15 @@ linters:
           - errcheck
         path: _test.go
 formatters:
-  exclusions:
-    generated: lax
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    gofumpt:
+      extra:
+        group-params: true
+        clothe-returns: true
+        balance-calls: true
+    goimports:
+      local-prefixes:
+        - github.com/prometheus/compliance

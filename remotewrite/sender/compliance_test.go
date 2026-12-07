@@ -16,9 +16,10 @@ package sender_test
 import (
 	"testing"
 
+	"github.com/stretchr/testify/require"
+
 	"github.com/prometheus/compliance"
 	"github.com/prometheus/compliance/remotewrite/sender"
-	"github.com/stretchr/testify/require"
 )
 
 // TestCompliance runs all baseline compliance tests in this suite against prometheus{}.
