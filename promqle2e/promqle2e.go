@@ -255,6 +255,16 @@ func (t *ScrapeStyleTest) Transform(transformFn func([][]*dto.MetricFamily) [][]
 // the PromQL output based on RecordScrape(...).Expect(...) methods.
 // Only once and one of this can be run per NewScrapeStyleTest.
 func (t *ScrapeStyleTest) Run(ctx context.Context) {
+	t.run(ctx, false)
+}
+
+// RunAndWait runs the checks in parallel and waits for them before returning.
+// The backend environment remains available until the parent test finishes.
+func (t *ScrapeStyleTest) RunAndWait(ctx context.Context) {
+	t.run(ctx, true)
+}
+
+func (t *ScrapeStyleTest) run(ctx context.Context, wait bool) {
 	tt := t.t
 	tt.Helper()
 
@@ -276,22 +286,29 @@ func (t *ScrapeStyleTest) Run(ctx context.Context) {
 
 	// Inject recorded data to our backends. This might take a while, depending on the
 	// backend implementations.
-	for ref, b := range running {
-		tt.Run(fmt.Sprintf("backend=%v", ref), func(tt *testing.T) {
-			tt.Parallel()
+	runBackends := func(tt *testing.T) {
+		for ref, b := range running {
+			tt.Run(fmt.Sprintf("backend=%v", ref), func(tt *testing.T) {
+				tt.Parallel()
 
-			tLogf(tt, "Injecting samples to backend %q\n", ref)
-			b.IngestSamples(ctx, tt, t.scrapeRecordings)
+				tLogf(tt, "Injecting samples to backend %q\n", ref)
+				b.IngestSamples(ctx, tt, t.scrapeRecordings)
 
-			exp := t.expectationsPerBackend[ref]
-			for _, m := range exp {
-				metric := m.Metric
-				tt.Run(fmt.Sprintf("metric=%v", metric.String()), func(tt *testing.T) {
-					tt.Parallel()
-					t.fatalOnUnexpectedPromQLResults(ctx, tt, ref, b, m)
-				})
-			}
-		})
+				exp := t.expectationsPerBackend[ref]
+				for _, m := range exp {
+					metric := m.Metric
+					tt.Run(fmt.Sprintf("metric=%v", metric.String()), func(tt *testing.T) {
+						tt.Parallel()
+						t.fatalOnUnexpectedPromQLResults(ctx, tt, ref, b, m)
+					})
+				}
+			})
+		}
+	}
+	if wait {
+		tt.Run("backends", runBackends)
+	} else {
+		runBackends(tt)
 	}
 }
 
