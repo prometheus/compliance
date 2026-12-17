@@ -198,8 +198,8 @@ func samplesTests() []Test {
 	// A single TimeSeries must not contain both float samples and histograms.
 	tests = append(tests, singleRequestTest(
 		"samples/mixed_samples_and_histograms_rejected",
-		"TimeSeries containing both float samples and histograms should be rejected",
-		ShouldLevel,
+		"TimeSeries containing both float samples and histograms must be rejected",
+		MustLevel,
 		func(externalLabels map[string]string) (*http.Request, error) {
 			symbols := writev2.NewSymbolTable()
 			labelRefs := symbolizeSortedLabels(&symbols, map[string]string{"__name__": "mixed_float_and_histogram", "job": "batch"}, externalLabels)
