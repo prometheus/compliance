@@ -6,13 +6,14 @@ import (
 
 	"github.com/pkg/errors"
 	"github.com/prometheus/common/model"
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	"github.com/prometheus/prometheus/model/timestamp"
 	"github.com/prometheus/prometheus/notifier"
 	"github.com/prometheus/prometheus/prompb"
 	"github.com/prometheus/prometheus/promql"
+
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 // NewAlerts_OrderCheck tests the following cases:
@@ -33,7 +34,8 @@ func NewAlerts_OrderCheck() TestCase {
 		r2AlertName:    r2AlertName,
 		r2Query: fmt.Sprintf(
 			`(ALERTS{alertstate="firing", alertname="%s", foo="bar", rulegroup="%s", variant="one"} + ignoring(variant) ALERTS{alertstate="firing", alertname="%s", foo="bar", rulegroup="%s", variant="two"}) == 2`,
-			r1AlertName, groupName, r1AlertName, groupName),
+			r1AlertName, groupName, r1AlertName, groupName,
+		),
 		rwInterval:    15 * time.Second,
 		groupInterval: 30 * time.Second,
 	}
@@ -53,7 +55,7 @@ type newAlertsAndOrderCheck struct {
 	zeroTime int64
 }
 
-func (tc *newAlertsAndOrderCheck) Describe() (title string, description string) {
+func (tc *newAlertsAndOrderCheck) Describe() (title, description string) {
 	return tc.groupName,
 		"(1) Rule that produces new alerts that go from pending->firing->inactive while already having active alerts. " +
 			"(2) A rule group having rules which are dependent on the ALERTS series from the rules above it in the same group. " +
@@ -466,7 +468,7 @@ func (tc *newAlertsAndOrderCheck) allPossibleStates(ts int64) (
 
 	// TODO: r2Firing is maybe at r12Firing+grpItvlSecFloat.
 
-	return
+	return r11Inactive, r11Pending, r11Firing, r12Inactive, r12Pending, r12Firing
 }
 
 func (tc *newAlertsAndOrderCheck) ExpectedAlerts() []ExpectedAlert {

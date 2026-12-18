@@ -18,8 +18,9 @@ import (
 	"testing"
 
 	dto "github.com/prometheus/client_model/go"
-	"github.com/prometheus/compliance"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 const om1ExemplarMaxRunes = 128

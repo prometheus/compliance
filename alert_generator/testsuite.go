@@ -13,6 +13,7 @@ import (
 	"github.com/prometheus/common/model"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	"github.com/prometheus/prometheus/model/timestamp"
+	"github.com/prometheus/prometheus/promql/parser"
 
 	"github.com/prometheus/compliance/alert_generator/cases"
 	"github.com/prometheus/compliance/alert_generator/config"
@@ -163,7 +164,7 @@ func validateOpts(opts TestSuiteOptions) error {
 				return fmt.Errorf(`alerting rule (with alert name %q) does not have rulegroup="<groupName>" label`, r.Alert)
 			}
 
-			for _, node := range rg.Rules[i].Validate(rulefmt.RuleNode{}, model.UTF8Validation) {
+			for _, node := range rg.Rules[i].Validate(rulefmt.RuleNode{}, model.UTF8Validation, parser.NewParser(parser.Options{})) {
 				merr.Add(&rulefmt.Error{
 					Group:    rg.Name,
 					Rule:     i + 1,
@@ -422,8 +423,8 @@ func (ts *TestSuite) Error() error {
 // WasTestSuccessful tells if all the tests passed.
 // It returns an explanation if any test failed.
 // Before calling this method:
-// 	* Error() should be checked for no errors.
-//  * The test should have finished (i.e. Wait() is not blocking).
+//   - Error() should be checked for no errors.
+//   - The test should have finished (i.e. Wait() is not blocking).
 func (ts *TestSuite) WasTestSuccessful() (yes bool, describe string) {
 	select {
 	case <-ts.stopc:

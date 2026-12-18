@@ -22,8 +22,9 @@ import (
 	"testing"
 
 	"github.com/prometheus/client_golang/exp/api/remote"
-	"github.com/prometheus/compliance"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 // snappyFramedHeader is the 10-byte stream identifier chunk magic used by Snappy framed format.

@@ -2,6 +2,7 @@ package testsuite
 
 import (
 	"encoding/json"
+
 	"github.com/prometheus/alertmanager/notify/webhook"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/notifier"

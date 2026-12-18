@@ -8,12 +8,13 @@ import (
 	"time"
 
 	"github.com/pkg/errors"
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/model/timestamp"
 	"github.com/prometheus/prometheus/prompb"
 	"github.com/prometheus/prometheus/promql"
 	"github.com/prometheus/prometheus/promql/parser"
+
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 const (
@@ -43,13 +44,15 @@ func toProtoLabels(lbls labels.Labels) []prompb.Label {
 // The returned samples start at timestamp 0 with an increment of 'interval'
 // in milliseconds.
 // Each value notation must be of the form "V" or "AxB" where
-//   * "V" is the absolute value of the sample in float.
-//   * "AxB" A is the value increment per sample and B is the number of samples.
+//   - "V" is the absolute value of the sample in float.
+//   - "AxB" A is the value increment per sample and B is the number of samples.
 //     The initial value starts at 0 if this notation is the first value.
 //     A is a float, B is an integer.
+//
 // Example:
-//   Input values : [ "1x1",  "0x3",      "5x3",   "9", "8",   "-2x2" ]
-//   Output values: [   1,   1, 1, 1,   6, 11, 16,  9,   8,     6, 4 ]
+//
+//	Input values : [ "1x1",  "0x3",      "5x3",   "9", "8",   "-2x2" ]
+//	Output values: [   1,   1, 1, 1,   6, 11, 16,  9,   8,     6, 4 ]
 func sampleSlice(interval time.Duration, values ...string) []prompb.Sample {
 	var samples []prompb.Sample
 	ts := time.Unix(0, 0)
@@ -110,9 +113,10 @@ func betweenFunc(ts int64) func(start, end float64) bool {
 // provided. It returns an error if none of them match.
 //
 // Notes about parameters:
-//   1) len(expAlerts) != 0
-//   2) len(expAlerts) == len(expActiveAtRanges) (and) len(expAlerts[i]) == len(expActiveAtRanges[i])
-//   3) expActiveAtRanges[i][0] <= actAlerts[i].ActiveAt <= expActiveAtRanges[i][1]
+//  1. len(expAlerts) != 0
+//  2. len(expAlerts) == len(expActiveAtRanges) (and) len(expAlerts[i]) == len(expActiveAtRanges[i])
+//  3. expActiveAtRanges[i][0] <= actAlerts[i].ActiveAt <= expActiveAtRanges[i][1]
+//
 // TODO: write unit tests for this.
 func checkExpectedAlerts(expAlerts [][]v1.Alert, actAlerts []v1.Alert, interval time.Duration) error {
 	var errs []error
@@ -157,7 +161,6 @@ func areAlertsEqual(exp, act []v1.Alert, interval time.Duration) error {
 			return errors.Errorf("unexpected error in the test suite - alert: %v, error: %s", e, err.Error())
 		}
 		av, err := strconv.ParseFloat(a.Value, 64)
-
 		if err != nil {
 			return errors.Errorf("error when parsing the value - alert: %v, error: %s", a, err.Error())
 		}
@@ -292,14 +295,16 @@ func areRulesEqual(now time.Time, itvl time.Duration, exp []v1.Rule, actRules []
 		return l.Name < r.Name
 	})
 
+	promql := parser.NewParser(parser.Options{})
+
 	for i := range expRules {
 		e, a := expRules[i], actRules[i]
 		mismatch := ""
-		eq, err := parser.ParseExpr(e.Query)
+		eq, err := promql.ParseExpr(e.Query)
 		if err != nil {
 			panic("expecting query is not parsing: " + err.Error())
 		}
-		aq, err := parser.ParseExpr(a.Query)
+		aq, err := promql.ParseExpr(a.Query)
 		if err != nil {
 			return fmt.Errorf("error in parsing query: %w ", err)
 		}

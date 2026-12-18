@@ -17,10 +17,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/prometheus/compliance"
-	"github.com/prometheus/compliance/remotewrite/receiver"
 	"github.com/prometheus/prometheus/config"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
+	"github.com/prometheus/compliance/remotewrite/receiver"
 )
 
 // TestCompliance runs all Remote-Write 2.0 receiver compliance tests against configured receiver endpoints.

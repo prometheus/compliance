@@ -6,12 +6,13 @@ import (
 
 	"github.com/pkg/errors"
 	"github.com/prometheus/common/model"
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	"github.com/prometheus/prometheus/model/timestamp"
 	"github.com/prometheus/prometheus/prompb"
 	"github.com/prometheus/prometheus/promql"
+
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 // PendingAndResolved_AlwaysInactive tests the following cases:
@@ -51,7 +52,7 @@ type pendingAndResolved struct {
 	zeroTime int64
 }
 
-func (tc *pendingAndResolved) Describe() (title string, description string) {
+func (tc *pendingAndResolved) Describe() (title, description string) {
 	return tc.groupName,
 		"(1) Alert that goes from pending->inactive. " +
 			"(2) Rule that never becomes active (i.e. alerts in pending or firing)." +
@@ -245,7 +246,7 @@ func (tc *pendingAndResolved) allPossibleStates(ts int64) (canBeInactive, canBeP
 	_19th := 19 * rwItvlSecFloat // Becomes inactive.
 	canBeInactive = between(0, _8th+grpItvlSecFloat) || between(_19th, 240*rwItvlSecFloat)
 	canBePending = between(_8th-1, _19th+grpItvlSecFloat)
-	return
+	return canBeInactive, canBePending
 }
 
 func (tc *pendingAndResolved) ExpectedAlerts() []ExpectedAlert {

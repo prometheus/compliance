@@ -492,9 +492,9 @@ type runningScrapeReplayBasedBackend struct {
 // NewRunningScrapeReplayBasedBackend is a helper function for crafting
 // RunningBackend from scrape replayer, expected collection labels and Prometheus API client.
 func NewRunningScrapeReplayBasedBackend(
-		replayer *IngestByScrapeReplayer,
-		collectionLabels map[string]string,
-		api v1.API,
+	replayer *IngestByScrapeReplayer,
+	collectionLabels map[string]string,
+	api v1.API,
 ) RunningBackend {
 	return &runningScrapeReplayBasedBackend{
 		replayer:         replayer,

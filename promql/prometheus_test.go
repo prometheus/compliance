@@ -22,6 +22,7 @@ import (
 	"text/template"
 
 	"github.com/prometheus/common/model"
+
 	"github.com/prometheus/compliance"
 	"github.com/prometheus/compliance/promql"
 )

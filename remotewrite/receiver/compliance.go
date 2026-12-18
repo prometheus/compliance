@@ -26,8 +26,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prometheus/compliance"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 // ComplianceTests returns the official Remote-Write 2.0 receiver compliance tests.

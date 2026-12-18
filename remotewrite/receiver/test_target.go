@@ -24,10 +24,11 @@ import (
 	"time"
 
 	cconfig "github.com/prometheus/common/config"
-	"github.com/prometheus/compliance"
 	"github.com/prometheus/prometheus/config"
 	"github.com/prometheus/prometheus/storage/remote/googleiam"
 	"github.com/prometheus/sigv4"
+
+	"github.com/prometheus/compliance"
 )
 
 // Receiver represents a Remote-Write receiver target under test.

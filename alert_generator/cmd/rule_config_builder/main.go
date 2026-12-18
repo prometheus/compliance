@@ -8,9 +8,10 @@ import (
 
 	"github.com/go-kit/log"
 	"github.com/go-kit/log/level"
-	"github.com/prometheus/compliance/alert_generator/cases"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	yaml "gopkg.in/yaml.v3"
+
+	"github.com/prometheus/compliance/alert_generator/cases"
 )
 
 func main() {

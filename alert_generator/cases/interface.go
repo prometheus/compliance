@@ -3,10 +3,11 @@ package cases
 import (
 	"time"
 
-	v1 "github.com/prometheus/compliance/alert_generator/v1"
 	"github.com/prometheus/prometheus/model/rulefmt"
 	"github.com/prometheus/prometheus/prompb"
 	"github.com/prometheus/prometheus/promql"
+
+	v1 "github.com/prometheus/compliance/alert_generator/v1"
 )
 
 const (
@@ -20,7 +21,7 @@ const (
 type TestCase interface {
 	// Describe returns the test case's rule group name and description.
 	// NOTE: The group name must be unique across all the test cases.
-	Describe() (groupName string, description string)
+	Describe() (groupName, description string)
 
 	// RuleGroup returns the alerting rule group that this test case is testing.
 	// NOTE: All the rules in the group must include a label `rulegroup="<groupName>"`

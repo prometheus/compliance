@@ -19,10 +19,11 @@ import (
 	"time"
 
 	"github.com/prometheus/client_golang/exp/api/remote"
-	"github.com/prometheus/compliance"
 	"github.com/prometheus/prometheus/model/timestamp"
 	writev2 "github.com/prometheus/prometheus/prompb/io/prometheus/write/v2"
 	"github.com/stretchr/testify/require"
+
+	"github.com/prometheus/compliance"
 )
 
 func exemplarsTests(mode remote.WriteMode) []Test {

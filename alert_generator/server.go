@@ -10,9 +10,10 @@ import (
 	"github.com/go-kit/log"
 	"github.com/go-kit/log/level"
 	"github.com/pkg/errors"
-	"github.com/prometheus/compliance/alert_generator/cases"
 	"github.com/prometheus/prometheus/model/labels"
 	"github.com/prometheus/prometheus/notifier"
+
+	"github.com/prometheus/compliance/alert_generator/cases"
 )
 
 type AlertMessageParser func(b []byte) ([]notifier.Alert, error)
