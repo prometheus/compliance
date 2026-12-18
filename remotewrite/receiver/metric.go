@@ -195,6 +195,39 @@ func samplesTests() []Test {
 		requestParams{samples: 3, success: true},
 	))
 
+	// A single TimeSeries must not contain both float samples and histograms.
+	tests = append(tests, singleRequestTest(
+		"samples/mixed_samples_and_histograms_rejected",
+		"TimeSeries containing both float samples and histograms must be rejected",
+		MustLevel,
+		func(externalLabels map[string]string) (*http.Request, error) {
+			symbols := writev2.NewSymbolTable()
+			labelRefs := symbolizeSortedLabels(&symbols, map[string]string{"__name__": "mixed_float_and_histogram", "job": "batch"}, externalLabels)
+			now := time.Now()
+			ts := writev2.TimeSeries{
+				LabelsRefs: labelRefs,
+				Samples: []writev2.Sample{
+					{Timestamp: now.Add(-1 * time.Millisecond).UnixMilli(), Value: 1.0},
+				},
+				Histograms: []writev2.Histogram{
+					{
+						Timestamp:      now.UnixMilli(),
+						Count:          &writev2.Histogram_CountInt{CountInt: 2},
+						Sum:            3.0,
+						PositiveSpans:  []writev2.BucketSpan{{Offset: 0, Length: 1}},
+						PositiveDeltas: []int64{2},
+					},
+				},
+			}
+			return generateRequest(RequestOpts{
+				RawTimeseries: []writev2.TimeSeries{ts},
+				RawSymbols:    symbols.Symbols(),
+				UnsafeRequest: true,
+			}, externalLabels)
+		},
+		requestParams{samples: 1, histograms: 1, success: false},
+	))
+
 	// Out-of-order sample rejection for an already-committed series.
 	oooLabels := map[string]string{"__name__": "out_of_order_series_total", "job": "batch"}
 	tests = append(tests, Test{
